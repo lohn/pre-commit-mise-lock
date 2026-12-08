@@ -2,7 +2,11 @@
 actionlint = "1"
 dprint = "0"
 node = "24"
-"npm:renovate" = "43"
+# @yarnpkg/libzip@3.2.2 (a renovate dependency) was republished by hand without provenance
+# (yarnpkg/berry#6910, #7182). Drop the exclusion once an attested release exists.
+# Pinned exactly: `mise lock` records an npm range such as "43" verbatim instead of the
+# resolved version, which would leave renovate unpinned.
+"npm:renovate" = { version = "43.222.0", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
 "pipx:commitizen" = "4"
 prek = "0.4"
 uv = "0.11"
