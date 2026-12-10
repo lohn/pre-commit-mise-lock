@@ -7,7 +7,7 @@
     ":semanticCommits",
     ":semanticCommitTypeAll(chore)",
     ":dependencyDashboard",
-    ":timezone(Asia/Tokyo)",
+    ":timezone(Asia/Tokyo)"
   ],
   prConcurrentLimit: 10,
   prHourlyLimit: 0,
@@ -26,12 +26,12 @@
   // version constraint changes. Requires "mise" in allowedUnsafeExecutions on
   // the runner (set via RENOVATE_ALLOWED_UNSAFE_EXECUTIONS in renovate.yaml).
   lockFileMaintenance: {
-    enabled: true,
+    enabled: true
   },
   // The pre-commit manager is disabled by default; enable it so that the
   // `rev:` of third-party hook repos in .pre-commit-config.yaml is updated.
   "pre-commit": {
-    enabled: true,
+    enabled: true
   },
   packageRules: [
     // ---- GitHub Actions: group multiple updates, but keep single-update PR titles dependency-specific ----
@@ -40,11 +40,11 @@
       groupName: "github-actions",
       commitMessageTopic: "{{depName}}",
       group: {
-        commitMessageTopic: "github-actions",
+        commitMessageTopic: "github-actions"
       },
       semanticCommitType: "ci",
       semanticCommitScope: "deps",
-      versioning: "semver",
+      versioning: "semver"
     },
     // ---- mise + pre-commit + the pinned bats versions (custom manager): low-risk dev tooling, grouped together (single-update PR titles stay dependency-specific) ----
     {
@@ -52,8 +52,8 @@
       groupName: "dev tools",
       commitMessageTopic: "{{depName}}",
       group: {
-        commitMessageTopic: "dev tools",
-      },
+        commitMessageTopic: "dev tools"
+      }
     },
     // ---- mise: keep mise.lock fresh for in-range updates too ----
     // update-lockfile = bump the locked version in mise.lock when a newer
@@ -62,8 +62,8 @@
     // Renovate updates mise.lock natively (no postUpgradeTasks needed).
     {
       matchManagers: ["mise"],
-      rangeStrategy: "update-lockfile",
-    },
+      rangeStrategy: "update-lockfile"
+    }
   ],
   customManagers: [
     // ---- bats + libraries pinned in the bash-matrix test runner ----
@@ -73,8 +73,8 @@
       customType: "regex",
       managerFilePatterns: ["/(^|/)test/run-bats\\.sh$/"],
       matchStrings: [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+\\w+_VERSION=\"(?<currentValue>[^\"]+)\"",
-      ],
-    },
-  ],
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+\\w+_VERSION=\"(?<currentValue>[^\"]+)\""
+      ]
+    }
+  ]
 }
