@@ -8,12 +8,10 @@ on:
       - "**/*.sh"
       - "test/**"
       - ".github/workflows/test.yaml"
+  # No `paths` filter here: a workflow skipped by `paths` leaves the required
+  # `bats (bash x.x)` checks pending forever, so the jobs always run on PRs and
+  # skip their steps instead when no relevant file changed.
   pull_request:
-    paths:
-      - "*.sh"
-      - "**/*.sh"
-      - "test/**"
-      - ".github/workflows/test.yaml"
 
 jobs:
   bats:
@@ -30,7 +28,22 @@ jobs:
       # https://github.com/marketplace/actions/checkout
       - name: Checkout repository
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          # HEAD is the PR's merge commit; depth 2 brings in its base parent (HEAD^1).
+          fetch-depth: 2
+      - name: Detect relevant changes
+        id: changes
+        if: github.event_name == 'pull_request'
+        # Keep in sync with the `push.paths` filter above.
+        # language=bash
+        run: |
+          # Assigned first so that a failing `git diff` fails the step instead of skipping the tests.
+          files=$(git diff --name-only HEAD^1 HEAD)
+          if grep -qE '\.sh$|^test/|^\.github/workflows/test\.yaml$' <<<"$files"; then
+            echo "run=true" >>"$GITHUB_OUTPUT"
+          fi
       - name: Run bats tests
+        if: github.event_name != 'pull_request' || steps.changes.outputs.run == 'true'
         # language=bash
         run: |
           docker run --rm -v "$PWD:/code" -w /code "bash:${{ matrix.bash }}" sh test/run-bats.sh
