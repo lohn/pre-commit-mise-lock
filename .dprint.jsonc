@@ -1,7 +1,24 @@
 {
-  "json": {
-    "trailingCommas": "never"
+  "$schema": "https://dprint.dev/schemas/v0.json",
+  "lineWidth": 120,
+  "indentWidth": 2,
+  "useTabs": false,
+  "newLineKind": "lf",
+  "markdown": {
+    "textWrap": "maintain"
   },
+  "yaml": {
+    "quotes": "preferSingle"
+  },
+  "toml": {
+    "quoteStyle": "preferSingle",
+    "comment.forceLeadingSpace": false
+  },
+  "excludes": [
+    "**/node_modules",
+    "mise.lock",
+    ".mise/locks"
+  ],
   "plugins": [
     "npm:@dprint/json@0.28.3",
     "npm:@dprint/markdown@0.31.1",
