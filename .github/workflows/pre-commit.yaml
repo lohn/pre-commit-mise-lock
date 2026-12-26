@@ -5,9 +5,17 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   prek:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       # https://github.com/marketplace/actions/checkout
       - name: Checkout repository
