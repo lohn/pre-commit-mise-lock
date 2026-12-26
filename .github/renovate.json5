@@ -2,7 +2,6 @@
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
     "config:recommended",
-    "github>kachick/renovate-config-dprint#1.4.0",
     "helpers:pinGitHubActionDigestsToSemver",
     ":semanticCommits",
     ":dependencyDashboard",
@@ -29,25 +28,6 @@
     enabled: true
   },
   packageRules: [
-    // ---- GitHub Actions: group multiple updates, but keep single-update PR titles dependency-specific ----
-    {
-      matchManagers: ["github-actions"],
-      groupName: "github-actions",
-      commitMessageTopic: "{{depName}}",
-      group: {
-        commitMessageTopic: "github-actions"
-      },
-      versioning: "semver"
-    },
-    // ---- mise + pre-commit + the pinned bats versions (custom manager): low-risk dev tooling, grouped together (single-update PR titles stay dependency-specific) ----
-    {
-      matchManagers: ["mise", "pre-commit", "custom.regex"],
-      groupName: "dev tools",
-      commitMessageTopic: "{{depName}}",
-      group: {
-        commitMessageTopic: "dev tools"
-      }
-    },
     // ---- mise: keep mise.lock fresh for in-range updates too ----
     // update-lockfile = bump the locked version in mise.lock when a newer
     // version still satisfies the mise.toml constraint (e.g. node "24"), without
@@ -69,6 +49,14 @@
     }
   ],
   customManagers: [
+    // ---- dprint plugins, written as npm packages ----
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^\\.dprint\\.jsonc$/"],
+      matchStrings: ["\"npm:(?<depName>[^\"\\s]+)@(?<currentValue>\\d+\\.\\d+\\.\\d+)\""],
+      datasourceTemplate: "npm",
+      versioningTemplate: "npm"
+    },
     // ---- bats + libraries pinned in the bash-matrix test runner ----
     // (The `bash:<version>` images are intentionally not tracked: they are fixed
     // targets the matrix tests against, not dependencies to keep current.)
