@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   bats:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -37,6 +37,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           # HEAD is the PR's merge commit; depth 2 brings in its base parent (HEAD^1).
           fetch-depth: 2
       - name: Detect relevant changes
