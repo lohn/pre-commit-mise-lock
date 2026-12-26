@@ -5,7 +5,7 @@ inputs:
   cache-key:
     description: Extra suffix for the mise cache key, used to isolate caches per workflow.
     required: false
-    default: ""
+    default: ''
 
 runs:
   using: composite

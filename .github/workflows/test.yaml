@@ -4,10 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "*.sh"
-      - "**/*.sh"
-      - "test/**"
-      - ".github/workflows/test.yaml"
+      - '*.sh'
+      - '**/*.sh'
+      - 'test/**'
+      - '.github/workflows/test.yaml'
   # No `paths` filter here: a workflow skipped by `paths` leaves the required
   # `bats (bash x.x)` checks pending forever, so the jobs always run on PRs and
   # skip their steps instead when no relevant file changed.
@@ -30,7 +30,7 @@ jobs:
         # 3.2 = macOS's bash (and the pre-4.4 `set -u` behavior);
         # 4.4 = RHEL 8;
         # 5.3 = latest (representative of all bash 5.x).
-        bash: ["3.2", "4.4", "5.3"]
+        bash: ['3.2', '4.4', '5.3']
     name: bats (bash ${{ matrix.bash }})
     steps:
       # https://github.com/marketplace/actions/checkout
