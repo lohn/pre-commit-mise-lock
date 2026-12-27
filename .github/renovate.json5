@@ -29,6 +29,12 @@
   },
   packageRules: [
     {
+      // PRs that change adjacent lines of .dprint.jsonc conflict, so update the plugins together.
+      matchFileNames: [".dprint.jsonc"],
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "dprint plugins"
+    },
+    {
       // PRs that change adjacent lines of mise.toml conflict, so update the development tools together.
       // Node.js can change what is built or how it runs, so it stays separate.
       matchManagers: ["mise"],
